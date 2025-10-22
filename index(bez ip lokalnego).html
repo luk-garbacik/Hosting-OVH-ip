@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Twoje IP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+
+    }
+   #ip {
+  font-size: 24px;
+  color: white;
+  background: #000082;
+  width: 50%;
+  height: 40px;
+  margin: auto;
+  text-align: center;         
+  line-height: 40px;          
+  text-decoration: underline; 
+}
+
+
+    h1 {
+	color: #00008B;	
+}
+  </style>
+</head>
+<body>
+  <h1>Twoje zewnętrzne IP</h1>
+  <div id="ip">Ładowanie...</div>
+
+  <script>
+    fetch('https://api.ipify.org?format=json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('ip').textContent = data.ip;
+      })
+      .catch(error => {
+        document.getElementById('ip').textContent = 'Nie udało się pobrać IP';
+        console.error('Błąd pobierania IP:', error);
+      });
+  </script>
+</body>
+</html>
